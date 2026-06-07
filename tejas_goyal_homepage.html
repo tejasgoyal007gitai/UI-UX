@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#F7F4EE;
+  --ivory:#EDEAE2;
+  --ink:#1C1A16;
+  --espresso:#2C2820;
+  --stone:#9B8F7E;
+  --linen:#C4BAA8;
+  --gold:#D4A847;
+  --gold-dark:#C49030;
+}
+body{background:var(--cream);font-family:'DM Sans',sans-serif;color:var(--ink)}
+
+/* NAV */
+nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 48px;
+  border-bottom:0.5px solid #D4CEC4;
+  background:var(--cream);
+  position:sticky;top:0;z-index:100
+}
+.nav-logo{display:flex;align-items:center;gap:12px}
+.nav-logo-mark{width:36px;height:36px;background:var(--ink);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav-wordmark{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:20px;color:var(--ink);letter-spacing:-.01em}
+.nav-wordmark em{font-style:italic;color:var(--gold)}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-link{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);text-decoration:none;cursor:pointer}
+.nav-link:hover{color:var(--ink)}
+.nav-cta{
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  padding:9px 22px;background:var(--ink);color:var(--cream);
+  border-radius:6px;cursor:pointer;border:none;font-family:'DM Sans',sans-serif
+}
+
+/* HERO */
+.hero{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:480px;
+  padding:80px 48px 60px;
+  gap:48px;align-items:center;
+  background:var(--cream)
+}
+.hero-eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.hero-headline{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:64px;line-height:1.0;color:var(--ink);letter-spacing:-.02em}
+.hero-headline em{font-style:italic;color:var(--gold)}
+.hero-body{font-size:14px;line-height:1.8;color:var(--stone);margin-top:24px;max-width:380px}
+.hero-actions{display:flex;gap:14px;margin-top:36px;align-items:center}
+.btn-primary{
+  font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-family:'DM Sans',sans-serif;
+  padding:13px 28px;background:var(--ink);color:var(--cream);border-radius:8px;cursor:pointer;border:none
+}
+.btn-secondary{
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-family:'DM Sans',sans-serif;
+  padding:13px 28px;background:transparent;color:var(--ink);border-radius:8px;cursor:pointer;
+  border:0.5px solid #C4BAA8
+}
+.hero-card{
+  background:var(--espresso);border-radius:20px;
+  padding:40px 36px;height:360px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden
+}
+.hero-card::before{
+  content:'';position:absolute;bottom:-60px;right:-60px;
+  width:200px;height:200px;border-radius:50%;
+  border:1px solid rgba(212,168,71,0.15)
+}
+.hero-card::after{
+  content:'';position:absolute;bottom:-30px;right:-30px;
+  width:120px;height:120px;border-radius:50%;
+  border:1px solid rgba(212,168,71,0.1)
+}
+.hero-card-tag{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(196,186,168,0.6)}
+.hero-card-name{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:42px;color:#F0EBE1;margin-top:8px;line-height:1}
+.hero-card-name em{color:var(--gold);font-style:italic}
+.hero-card-title{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7A7568;margin-top:10px}
+.stat-row{display:flex;gap:24px;margin-top:auto;padding-top:30px;border-top:0.5px solid rgba(255,255,255,0.08)}
+.stat{flex:1}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:#F0EBE1;line-height:1}
+.stat-num em{color:var(--gold);font-style:italic;font-size:20px;margin-left:1px}
+.stat-label{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#5C5550;margin-top:4px}
+
+/* TICKER */
+.ticker{background:var(--ink);padding:14px 0;overflow:hidden}
+.ticker-inner{display:flex;gap:0;white-space:nowrap;animation:ticker 20s linear infinite}
+.ticker-item{font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;color:rgba(240,235,225,0.5);padding:0 40px}
+.ticker-item span{color:var(--gold);margin:0 10px}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ABOUT */
+.about{padding:80px 48px;display:grid;grid-template-columns:1fr 2fr;gap:60px;align-items:start}
+.about-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.about-num{font-family:'Cormorant Garamond',serif;font-size:80px;font-weight:300;color:var(--ivory);line-height:1}
+.about-head{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:300;color:var(--ink);line-height:1.2;margin-bottom:20px}
+.about-head em{font-style:italic;color:var(--gold)}
+.about-body{font-size:14px;line-height:1.9;color:var(--stone)}
+.tag-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.tag{font-size:11px;letter-spacing:.08em;padding:6px 16px;border:0.5px solid #D4CEC4;border-radius:20px;color:var(--stone);text-transform:uppercase}
+
+/* ACHIEVEMENTS */
+.achievements{padding:0 48px 80px}
+.section-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:36px}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:300;color:var(--ink)}
+.section-title em{font-style:italic;color:var(--gold)}
+.section-link{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone)}
+.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ach-card{border-radius:14px;padding:28px;border:0.5px solid #D4CEC4;background:var(--cream)}
+.ach-card.dark{background:var(--espresso);border-color:transparent}
+.ach-icon{width:36px;height:36px;background:var(--ivory);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.ach-icon.gold{background:rgba(212,168,71,0.15)}
+.ach-score{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;color:var(--ink);line-height:1}
+.ach-score.light{color:#F0EBE1}
+.ach-score em{font-style:normal;font-size:16px;color:var(--stone)}
+.ach-score em.gold{color:var(--gold);font-size:14px}
+.ach-name{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);margin-top:8px}
+.ach-name.light{color:#5C5550}
+.ach-detail{font-size:12px;color:var(--stone);margin-top:6px;line-height:1.6}
+.ach-detail.light{color:#4A4438}
+
+/* ROLES */
+.roles{background:var(--ivory);padding:80px 48px}
+.role-list{display:flex;flex-direction:column;gap:0;margin-top:40px;border-top:0.5px solid #D4CEC4}
+.role-row{display:grid;grid-template-columns:200px 1fr auto;gap:24px;align-items:center;padding:20px 0;border-bottom:0.5px solid #D4CEC4}
+.role-org{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone)}
+.role-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--ink)}
+.role-year{font-size:11px;color:var(--linen);letter-spacing:.05em}
+
+/* CTA */
+.cta-section{background:var(--ink);padding:80px 48px;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{
+  content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:500px;height:500px;border-radius:50%;
+  border:1px solid rgba(212,168,71,0.08)
+}
+.cta-section::after{
+  content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:300px;height:300px;border-radius:50%;
+  border:1px solid rgba(212,168,71,0.1)
+}
+.cta-eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;position:relative;z-index:1}
+.cta-head{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;color:#F0EBE1;line-height:1.1;position:relative;z-index:1}
+.cta-head em{font-style:italic;color:var(--gold)}
+.cta-buttons{display:flex;gap:14px;justify-content:center;margin-top:36px;position:relative;z-index:1}
+.btn-gold{
+  font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-family:'DM Sans',sans-serif;
+  padding:13px 28px;background:var(--gold);color:var(--ink);border-radius:8px;cursor:pointer;border:none;font-weight:500
+}
+.btn-outline-light{
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-family:'DM Sans',sans-serif;
+  padding:13px 28px;background:transparent;color:#F0EBE1;border-radius:8px;cursor:pointer;
+  border:0.5px solid rgba(240,235,225,0.2)
+}
+
+/* FOOTER */
+footer{padding:36px 48px;display:flex;justify-content:space-between;align-items:center;border-top:0.5px solid #D4CEC4}
+.foot-copy{font-size:11px;color:var(--linen);letter-spacing:.05em}
+.foot-links{display:flex;gap:24px}
+.foot-link{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg width="20" height="20" viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="13" width="20" height="2.5" rx="1" fill="#F7F4EE"/>
+        <rect x="18.5" y="13" width="3" height="14" rx="1" fill="#F7F4EE"/>
+        <rect x="10" y="29" width="32" height="1.2" rx="0.6" fill="#D4A847"/>
+        <path d="M22 36 Q22 33 25 33 L32 33 L32 35 L26 35 L26 43 L32 43 L32 39 L29 39 L29 37.5 L33.5 37.5 L33.5 44.5 L25 44.5 Q22 44.5 22 41 Z" fill="#F7F4EE"/>
+      </svg>
+    </div>
+    <div class="nav-wordmark">Tejas <em>Goyal</em></div>
+  </div>
+  <div class="nav-links">
+    <span class="nav-link">About</span>
+    <span class="nav-link">Achievements</span>
+    <span class="nav-link">Projects</span>
+    <span class="nav-link">Experience</span>
+    <button class="nav-cta">Connect</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">Finance · Strategy · Arts</div>
+    <div class="hero-headline">
+      Building<br>
+      Tomorrow's<br>
+      <em>Ventures.</em>
+    </div>
+    <div class="hero-body">
+      IIM Bangalore × Institute of Venture Building. A builder at heart — from choreographing state-level performances to engineering sustainable prototypes, now crafting business strategies.
+    </div>
+    <div class="hero-actions">
+      <button class="btn-primary">View Resume</button>
+      <button class="btn-secondary">See Projects</button>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div>
+      <div class="hero-card-tag">Personal Portfolio</div>
+      <div class="hero-card-name">Tejas<br><em>Goyal</em></div>
+      <div class="hero-card-title">BBA DBE · IIM Bangalore &nbsp;|&nbsp; UG Entrepreneurship · IVB</div>
+    </div>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-num">95<em>%ile</em></div>
+        <div class="stat-label">CUET Overall</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">91<em>.4%</em></div>
+        <div class="stat-label">Class XII</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3<em>yrs</em></div>
+        <div class="stat-label">Gujarat Dance Champion</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Finance <span>✦</span></span>
+    <span class="ticker-item">Entrepreneurship <span>✦</span></span>
+    <span class="ticker-item">Product Strategy <span>✦</span></span>
+    <span class="ticker-item">Performing Arts <span>✦</span></span>
+    <span class="ticker-item">Sustainability <span>✦</span></span>
+    <span class="ticker-item">Leadership <span>✦</span></span>
+    <span class="ticker-item">Finance <span>✦</span></span>
+    <span class="ticker-item">Entrepreneurship <span>✦</span></span>
+    <span class="ticker-item">Product Strategy <span>✦</span></span>
+    <span class="ticker-item">Performing Arts <span>✦</span></span>
+    <span class="ticker-item">Sustainability <span>✦</span></span>
+    <span class="ticker-item">Leadership <span>✦</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about">
+  <div>
+    <div class="about-label">About</div>
+    <div class="about-num">01</div>
+  </div>
+  <div>
+    <div class="about-head">Part engineer, <em>part artist,</em><br>all builder.</div>
+    <div class="about-body">
+      From grade 5, curiosity was the fuel — organising culture fests, choreographing dance crews, building prototypes out of street waste, and performing on state-level stages. School became a laboratory; every project whispered that the path ahead wouldn't be straightforward — and that was the point.<br><br>
+      Today, that same curiosity drives a dual degree at IIM Bangalore (BBA-DBE) and the Institute of Venture Building, merging finance know-how with entrepreneurial instinct to shape ideas into impact.
+    </div>
+    <div class="tag-list">
+      <span class="tag">IIM Bangalore</span>
+      <span class="tag">IVB</span>
+      <span class="tag">Product Management</span>
+      <span class="tag">Consulting</span>
+      <span class="tag">Finance</span>
+      <span class="tag">Startups</span>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="achievements">
+  <div class="section-header">
+    <div class="section-title">Academic <em>Achievements</em></div>
+    <span class="section-link">All achievements →</span>
+  </div>
+  <div class="ach-grid">
+    <div class="ach-card dark">
+      <div class="ach-icon gold">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4A847" stroke-width="1.5" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="ach-score light">95.17<em class="gold">%ile</em></div>
+      <div class="ach-name light">CUET 2025</div>
+      <div class="ach-detail light">General Aptitude 98.56%ile · Mathematics 98.38%ile</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9B8F7E" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+      </div>
+      <div class="ach-score">1st <em>School Rank</em></div>
+      <div class="ach-name">International Commerce Olympiad</div>
+      <div class="ach-detail">Jan '24 & Jan '25 · Top &lt;1000 Internationally</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon gold">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4A847" stroke-width="1.5" stroke-linecap="round"><path d="M2 20h20M6 20V10l6-6 6 6v10"/></svg>
+      </div>
+      <div class="ach-score">91.4<em>%</em></div>
+      <div class="ach-name">Class XII — CBSE</div>
+      <div class="ach-detail">Amarchand Singhvi International School</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9B8F7E" stroke-width="1.5" stroke-linecap="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <div class="ach-score">3<em>×</em></div>
+      <div class="ach-name">Gujarat Dance Champion</div>
+      <div class="ach-detail">State-level winner for 3 consecutive years</div>
+    </div>
+    <div class="ach-card dark">
+      <div class="ach-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A7568" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <div class="ach-score light">14.3M<em class="gold"> views</em></div>
+      <div class="ach-name light">Social Media — CEGC</div>
+      <div class="ach-detail light">Analytics-driven strategy for govt. event page</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon gold">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4A847" stroke-width="1.5" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="ach-score">2nd <em>State</em></div>
+      <div class="ach-name">Theatre & Dance</div>
+      <div class="ach-detail">Self-choreographed state-level performance, Jan 2022</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE / ROLES -->
+<section class="roles">
+  <div class="section-header">
+    <div class="section-title">Positions of <em>Responsibility</em></div>
+    <span class="section-link">Full CV →</span>
+  </div>
+  <div class="role-list">
+    <div class="role-row">
+      <div class="role-org">Institute of Venture Building</div>
+      <div class="role-title">UG Entrepreneurship Student</div>
+      <div class="role-year">2025 – 2028</div>
+    </div>
+    <div class="role-row">
+      <div class="role-org">IIM Bangalore</div>
+      <div class="role-title">BBA-DBE Candidate</div>
+      <div class="role-year">2025 – 2028</div>
+    </div>
+    <div class="role-row">
+      <div class="role-org">CEGC (Govt.)</div>
+      <div class="role-title">Media Team Member</div>
+      <div class="role-year">Nov 2025</div>
+    </div>
+    <div class="role-row">
+      <div class="role-org">Esports Championship</div>
+      <div class="role-title">Team Admin — Global Tournament</div>
+      <div class="role-year">Nov 2025</div>
+    </div>
+    <div class="role-row">
+      <div class="role-org">St. Xavier's School</div>
+      <div class="role-title">Lead, Dance Department</div>
+      <div class="role-year">2020 – 2023</div>
+    </div>
+    <div class="role-row">
+      <div class="role-org">St. Xavier's School</div>
+      <div class="role-title">Cultural Committee Member</div>
+      <div class="role-year">2022 – 2023</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-eyebrow">Let's build something</div>
+  <div class="cta-head">Ready to <em>connect?</em></div>
+  <div class="cta-buttons">
+    <button class="btn-gold">tejasgoyal007@gmail.com</button>
+    <button class="btn-outline-light">View LinkedIn</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-copy">© 2025 Tejas Goyal · All rights reserved</div>
+  <div class="foot-links">
+    <span class="foot-link">LinkedIn</span>
+    <span class="foot-link">Resume</span>
+    <span class="foot-link">Email</span>
+  </div>
+</footer>
+
+</body>
+</html>
